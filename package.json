@@ -4,11 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "npm run build && node ./build/src/index.js",
-    "start:dev": "nodemon --exec babel-node ./src/index.js",
+    "start": "node init && npm run build && node ./build/src/index.js",
+    "start:dev": "node init && nodemon --exec babel-node ./src/index.js",
     "clean": "rm -rf build && mkdir build",
-    "build-babel": "babel -d ./build/src/ ./src/ -s",
-    "build": "npm run build-babel"
+    "build-babel": "node init && babel -d ./build/src/ ./src/ -s",
+    "build": "node init && npm run build-babel"
   },
   "repository": {
     "type": "git",
